@@ -1,0 +1,115 @@
+# wildmount-comply .gitignore
+# última vez que commití un SSN fue en 2022 y todavía me arrepiento
+
+# --- python stuff ---
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+env/
+venv/
+.venv/
+ENV/
+pip-selfcheck.json
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# --- node (for the dashboard, don't ask) ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# --- THE CURSED FILE. do not commit. do not look at it directly. ---
+.env
+.env.local
+.env.*.local
+.env.production
+secrets.json
+# Kaveh left a .env.staging in the repo for like 6 months, NEVER AGAIN
+
+# --- FWS / federal permit exports ---
+# these are huge and also probably legally sensitive
+fws_exports/
+fws_drafts/
+*.fws.pdf
+permit_drafts/
+draft_permits/
+*_DRAFT_*.pdf
+*_fws_export.*
+/tmp/permits/
+
+# --- the actual permit PDFs clients send us ---
+# TODO: set up S3 for this, JIRA-1182 open since november
+permits/
+client_permits/
+uploads/
+received_docs/
+*.permit.pdf
+*_permit_*.pdf
+signed_permits/
+
+# --- oh god the SSN files ---
+# whoever thought plaintext was acceptable: you know who you are
+ssn_*.txt
+ssn_*.csv
+client_ssn*
+*_ssn.*
+*_pii.*
+pii/
+sensitive/
+client_data_raw/
+# никогда не делай этого снова
+
+# --- local DB dumps (Fatima's fault, not mine) ---
+*.sql
+*.dump
+db_backup/
+local_dump*
+
+# --- IDE garbage ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- logs ---
+logs/
+*.log
+*.log.*
+compliance_run_*.txt
+
+# --- test artifacts, some have real client names in them somehow ---
+test_output/
+test_results/
+fixtures/real_data/
+# 별로 안 좋은 생각이었어, 테스트에 진짜 데이터 쓰는 거
+
+# --- certs, keys, misc credentials that keep appearing from nowhere ---
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+*.crt
+wildmount_*.key
+
+# --- coverage / tooling ---
+.coverage
+.pytest_cache/
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- OS stuff ---
+*.tmp
+*.bak
+*.orig
+.Spotlight-V100
+.Trashes

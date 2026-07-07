@@ -1,0 +1,84 @@
+# wildmount-comply/requirements.txt
+# last updated: who knows. check git blame. probably me at 2am.
+# python 3.10+ i think. maybe 3.9. don't ask.
+
+# --- core web stuff ---
+flask==2.3.1
+flask-sqlalchemy==3.0.5
+flask-login==0.6.2
+flask-wtf==1.1.2
+gunicorn==21.2.0
+requests==2.31.0
+httpx==0.24.1
+
+# --- database ---
+psycopg2-binary==2.9.7
+alembic==1.12.0
+sqlalchemy==2.0.20
+
+# --- auth / crypto ---
+bcrypt==4.0.1
+pyjwt==2.8.0
+cryptography==41.0.4
+
+# --- forms + validation ---
+wtforms==3.0.1
+marshmallow==3.20.1
+pydantic==2.3.0
+
+# --- celery for async permit submission jobs ---
+# TODO: ask Reginald if we even need the redis backend or if rabbitmq is fine
+celery==5.3.4
+redis==5.0.0
+kombu==5.3.2
+
+# --- pdf generation (USFWS Form 3-200 series etc.) ---
+reportlab==4.0.6
+pypdf==3.15.5
+weasyprint==60.1
+
+# --- wildlife taxonomy / species lookup ---
+fuzzywuzzy==0.18.0
+python-levenshtein==0.21.1
+lxml==4.9.3
+beautifulsoup4==4.12.2
+
+# --- config / env ---
+python-dotenv==1.0.0
+dynaconf==3.2.3
+
+# --- misc utils ---
+pillow==10.0.1
+python-dateutil==2.8.2
+pytz==2023.3
+click==8.1.7
+rich==13.5.3
+tenacity==8.2.3
+
+# ============================================================
+# WARNING: the following three were added by Dmitri in January 2022
+# for "ML-based species verification" (JIRA-441)
+# that feature never shipped. never will. Dmitri left in August.
+# DO NOT REMOVE — breaks the CI for some reason I cannot explain
+# пока не трогай это
+# ============================================================
+tensorflow==2.13.0
+torch==2.0.1
+pandas==2.1.0
+
+# numpy gets dragged in by torch anyway but pinning it because
+# the 1.x -> 2.x migration broke everything last november
+numpy==1.24.4
+
+# --- testing ---
+pytest==7.4.2
+pytest-cov==4.1.0
+pytest-mock==3.11.1
+factory-boy==3.3.0
+faker==19.6.2
+
+# --- dev only (someone will forget to not install this in prod, guaranteed) ---
+ipython==8.15.0
+black==23.9.1
+flake8==6.1.0
+mypy==1.5.1
